@@ -3,13 +3,11 @@
   "id": "vibedlc",
   "version": "${version}",
   "name": "VibeDLC",
-  "description": "A client-side customization menu and utility HUD for Minecraft 1.21.11.",
-  "authors": ["smerk3r"],
+  "description": "VibeDLC client for Minecraft 1.21.11.",
+  "authors": ["vibecoder_", "smerk3r", "ItzRealJudeloww"],
   "environment": "client",
   "entrypoints": {
-    "client": [
-      "dev.smerk3r.vibeclient.VibeClient"
-    ]
+    "client": ["dev.smerk3r.vibeclient.VibeClient"]
   },
   "depends": {
     "fabricloader": ">=0.19.0",
