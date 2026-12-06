@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "vibeclient",
+  "version": "${version}",
+  "name": "VibeClient",
+  "description": "A clean client-side utility menu for Minecraft.",
+  "authors": ["smerk3r"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.smerk3r.vibeclient.VibeClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
