@@ -22,7 +22,7 @@ public final class VibeClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.vibeclient.open_menu", GLFW.GLFW_KEY_RIGHT_SHIFT, KeyMapping.Category.MISC));
+                "key.vibedlc.open_menu", GLFW.GLFW_KEY_RIGHT_SHIFT, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
                 if (client.screen == null) client.setScreen(new VibeScreen());
@@ -41,7 +41,7 @@ public final class VibeClient implements ClientModInitializer {
         private String category = "Home";
 
         private VibeScreen() {
-            super(Component.literal("VibeClient"));
+            super(Component.literal("VibeDLC"));
             enabled.put("FPS Counter", true);
             enabled.put("Coordinates", false);
             enabled.put("Keystrokes", false);
@@ -117,7 +117,7 @@ public final class VibeClient implements ClientModInitializer {
             g.fill(x, y, x + w, y + 3, PURPLE);
             g.fill(x + 14, y + 44, x + w - 14, y + 45, 0xFF38334F);
 
-            g.drawString(font, "VIBECLIENT", x + 20, y + 16, 0xFFFFFFFF, true);
+            g.drawString(font, "VIBEDLC", x + 20, y + 16, 0xFFFFFFFF, true);
             g.drawString(font, "CLIENT DASHBOARD  /  1.21.11", x + 122, y + 18, 0xFFB7A7D9, false);
             g.drawString(font, LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss")),
                     x + w - 100, y + 16, PURPLE, true);
@@ -129,7 +129,7 @@ public final class VibeClient implements ClientModInitializer {
                 int top = y + 112;
                 g.fill(left, top, x + w - 22, top + 102, 0xFF211D32);
                 g.fill(left, top, left + 3, top + 102, PURPLE);
-                g.drawString(font, "VIBECLIENT", left + 18, top + 17, 0xFFFFFFFF, true);
+                g.drawString(font, "VIBEDLC", left + 18, top + 17, 0xFFFFFFFF, true);
                 g.drawString(font, "Your Minecraft, your style.", left + 18, top + 39, 0xFFBDB2D5, false);
                 g.drawString(font, "Designed by smerk3r", left + 18, top + 68, 0xFF9187A8, false);
 
@@ -145,7 +145,7 @@ public final class VibeClient implements ClientModInitializer {
                 int musicX = left + cardW + 14;
                 g.fill(musicX, cardY, x + w - 22, cardY + 105, 0xFF1B1A29);
                 g.drawString(font, "MUSIC PLAYER", musicX + 14, cardY + 14, 0xFFB9A6E8, false);
-                g.drawString(font, "VibeClient Radio", musicX + 14, cardY + 39, 0xFFFFFFFF, true);
+                g.drawString(font, "VibeDLC Radio", musicX + 14, cardY + 39, 0xFFFFFFFF, true);
                 g.drawString(font, "Audio source is not bundled yet", musicX + 14, cardY + 68, 0xFFAAA1BE, false);
                 g.drawString(font, "Choose a module category above to configure your client.",
                         left, cardY + 126, 0xFFAAA1BE, false);
