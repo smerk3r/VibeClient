@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "vibeclient",
+  "id": "vibedlc",
   "version": "${version}",
-  "name": "VibeClient",
-  "description": "A clean client-side utility menu for Minecraft.",
+  "name": "VibeDLC",
+  "description": "A client-side customization menu and utility HUD for Minecraft 1.21.11.",
   "authors": ["smerk3r"],
   "environment": "client",
   "entrypoints": {
