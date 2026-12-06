@@ -1,10 +1,10 @@
-name: Build VibeClient
+name: Build VibeDLC
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Minecraft mod
+    name: Build VibeDLC Minecraft mod
     runs-on: ubuntu-latest
 
     steps:
@@ -33,10 +33,23 @@ jobs:
       - name: Build mod
         run: gradle build --no-daemon
 
-      - name: Upload mod JAR
+      - name: Prepare VibeDLC.jar
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' | head -n 1)"
+          if [ -z "$JAR" ]; then
+            echo "No remapped mod JAR found in build/libs"
+            exit 1
+          fi
+          cp "$JAR" release/VibeDLC.jar
+          test -s release/VibeDLC.jar
+
+      - name: Upload VibeDLC.jar
         uses: actions/upload-artifact@v4
         with:
-          name: VibeClient-${{ github.run_number }}
-          path: build/libs/*.jar
+          name: VibeDLC
+          path: release/VibeDLC.jar
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
